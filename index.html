@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor de Trading (Day Trading)</title>
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#0d1117">
+    <link rel="apple-touch-icon" href="/static/icon-192.svg">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>⚡ Dashboard de Trading</h1>
+            <p>Perfil Activo: <strong>Agresivo / Day Trading</strong></p>
+        </header>
+        
+        <main>
+            <section class="portfolio-section">
+                <div class="section-header">
+                    <h2>Mi Portafolio</h2>
+                    <button id="add-stock-btn" class="btn primary">Añadir Acción</button>
+                </div>
+                <div class="table-container">
+                    <table id="portfolio-table">
+                        <thead>
+                            <tr>
+                                <th>Símbolo</th>
+                                <th>Precio Compra</th>
+                                <th>Cantidad</th>
+                                <th>Monto Invertido</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="portfolio-body">
+                            <!-- JS dinámico -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="analysis-section">
+                <div class="section-header">
+                    <h2>Análisis en Tiempo Real</h2>
+                    <button id="refresh-analysis-btn" class="btn secondary">Ejecutar Estrategia</button>
+                </div>
+                <div id="analysis-grid" class="grid">
+                    <!-- JS dinámico -->
+                </div>
+            </section>
+
+            <section class="scanner-section" style="margin-top: 3rem;">
+                <div class="section-header">
+                    <h2>Escáner Predictivo Automático</h2>
+                    <button id="run-scanner-btn" class="btn primary">Buscar 5 Oportunidades (+3.3% en 48h)</button>
+                </div>
+                <div id="scanner-grid" class="grid hidden" style="margin-bottom: 2rem;">
+                    <!-- JS dinámico -->
+                </div>
+            </section>
+
+            <section class="news-section" style="margin-top: 3rem; margin-bottom: 4rem;">
+                <div class="section-header">
+                    <h2>Últimas Noticias (Cartera y Mercado)</h2>
+                </div>
+                <div id="news-container" style="display: flex; gap: 1rem; flex-direction: column;">
+                    <!-- JS Dinámico -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Añadir -->
+    <div id="add-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Añadir Nueva Acción</h3>
+            <form id="add-form">
+                <div class="form-group">
+                    <label>Símbolo (Ej: AAPL, NVDA)</label>
+                    <input type="text" id="symbol-input" required style="text-transform: uppercase;">
+                </div>
+                <div class="form-group">
+                    <label>Precio de Compra (USD)</label>
+                    <input type="number" step="0.01" id="price-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Cantidad de Acciones</label>
+                    <input type="number" step="0.01" id="qty-input" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="close-modal-btn" class="btn text">Cancelar</button>
+                    <button type="submit" class="btn primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal Gráfico -->
+    <div id="chart-modal" class="modal hidden">
+        <div class="modal-content" style="width: 800px; max-width: 95%;">
+            <div class="section-header" style="margin-bottom: 0;">
+                <h3 id="chart-title">Gráfico Histórico</h3>
+                <button type="button" id="close-chart-btn" class="btn text">Cerrar</button>
+            </div>
+            
+            <div class="period-toggle" style="display: flex; gap: 10px; margin: 15px 0;">
+                <button class="btn secondary period-btn active" data-period="1d">1 Día</button>
+                <button class="btn secondary period-btn" data-period="5d">1 Sem</button>
+                <button class="btn secondary period-btn" data-period="1mo">1 Mes</button>
+                <button class="btn secondary period-btn" data-period="6mo">6 Meses</button>
+            </div>
+
+            <div style="position: relative; height:400px; width:100%">
+                <canvas id="stockChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/app.js?v=2"></script>
+</body>
+</html>
